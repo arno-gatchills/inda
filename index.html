@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine’s Day ❤️</title>
+
+<style>
+
+/* ================= BASE ================= */
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  scroll-snap-type:y mandatory;
+  overflow-y:scroll;
+  background:#000;
+  color:white;
+}
+
+/* hide scrollbar (mobile luxury feel) */
+body::-webkit-scrollbar{
+  display:none;
+}
+
+/* ================= SECTIONS ================= */
+
+section{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  scroll-snap-align:start;
+  padding:40px;
+  overflow:hidden;
+
+  opacity:0;
+  transform:scale(.92);
+  transition:all 1.2s cubic-bezier(.22,1,.36,1);
+}
+
+section.active{
+  opacity:1;
+  transform:scale(1);
+}
+
+/* ================= BACKGROUNDS ================= */
+
+#one{
+  background:
+    linear-gradient(160deg,#000,#3b0000),
+    url("Grey Red Simple Monimalist Foto Collage Happy Valentine Day Instagram Post.png");
+  background-blend-mode:overlay;
+  background-size:cover;
+  background-position:center;
+}
+
+#two{
+  background:linear-gradient(160deg,#000,#5a0000);
+}
+
+#three{
+  background:linear-gradient(160deg,#000,#2a0000);
+}
+
+/* ================= GLASS CARD ================= */
+
+.glass{
+  position:relative;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(40px) saturate(200%);
+  -webkit-backdrop-filter:blur(40px) saturate(200%);
+  border-radius:60px;
+  padding:70px;
+  max-width:750px;
+  text-align:center;
+  border:1px solid rgba(255,255,255,.15);
+  box-shadow:
+    0 40px 80px rgba(0,0,0,.6),
+    inset 0 1px 0 rgba(255,255,255,.25);
+  animation:float 10s ease-in-out infinite;
+}
+
+.glass::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:60px;
+  background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.02));
+  opacity:.25;
+  pointer-events:none;
+}
+
+/* ================= TEXT ================= */
+
+h1{
+  font-size:3em;
+  margin-bottom:20px;
+  background:linear-gradient(to right,#ff4d6d,#ff758f);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+p{
+  font-size:1.2em;
+  line-height:1.6;
+  color:rgba(255,255,255,.85);
+}
+
+/* ================= FLOAT ANIMATION ================= */
+
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-20px)}
+  100%{transform:translateY(0)}
+}
+
+/* ================= LIQUID WAVE ================= */
+
+.wave{
+  position:absolute;
+  bottom:-1px;
+  width:100%;
+  line-height:0;
+}
+
+.wave svg{
+  display:block;
+  width:calc(100% + 1.3px);
+  height:120px;
+  animation:waveMove 8s ease-in-out infinite alternate;
+}
+
+.wave path{
+  fill:#000;
+}
+
+@keyframes waveMove{
+  from{transform:translateX(-30px)}
+  to{transform:translateX(30px)}
+}
+
+/* ================= FLOATING LETTER IMAGE ================= */
+
+.letter{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-60%);
+  width:420px;
+  max-width:85vw;
+  border-radius:20px;
+  box-shadow:
+    0 40px 80px rgba(0,0,0,.7),
+    0 0 60px rgba(255,0,60,.25);
+  z-index:3;
+  animation:floatLetter 8s ease-in-out infinite;
+}
+
+@keyframes floatLetter{
+  0%{ transform:translate(-50%,-60%) }
+  50%{ transform:translate(-50%,-66%) }
+  100%{ transform:translate(-50%,-60%) }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+
+<section id="one">
+  <div class="glass">
+    <h1>Happy Valentine’s Day ❤️</h1>
+    <p>May this day be filled with love, warmth, and tenderness.</p>
+  </div>
+
+  <div class="wave">
+    <svg viewBox="0 0 1440 320">
+      <path d="M0,192L80,176C160,160,320,128,480,122.7C640,117,800,139,960,154.7C1120,171,1280,181,1360,186.7L1440,192V320H0Z"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ================= PAGE 2 ================= -->
+
+<section id="two">
+
+  <img src="Red & White Traditional Santa Letter_20260212_211944_0000.png" class="letter">
+
+  <div class="glass">
+    <h1>Moments That Matter 💌</h1>
+    <p>
+      Every shared smile, every quiet moment, and every laugh
+      reminds me how meaningful connection truly is.
+    </p>
+  </div>
+
+  <div class="wave">
+    <svg viewBox="0 0 1440 320">
+      <path d="M0,224L80,218.7C160,213,320,203,480,186.7C640,171,800,149,960,160C1120,171,1280,213,1360,234.7L1440,256V320H0Z"/>
+    </svg>
+  </div>
+
+</section>
+
+<!-- ================= PAGE 3 ================= -->
+
+<section id="three">
+  <div class="glass">
+    <h1>Always & Forever ✨</h1>
+    <p>
+      No grand gestures. Just appreciation,
+      warmth, and love that feels real.
+    </p>
+  </div>
+</section>
+
+<!-- ================= SCROLL ANIMATION SCRIPT ================= -->
+
+<script>
+const sections=document.querySelectorAll("section");
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("active");
+    }
+  });
+},{threshold:.6});
+
+sections.forEach(section=>observer.observe(section));
+</script>
+
+</body>
+</html>
